@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="raiz" prefWidth="550.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.reservahotelfx.PrimaryController">
+   <children>
+
+      <!-- ===== Menú superior ===== -->
+      <MenuBar>
+         <menus>
+            <Menu mnemonicParsing="false" text="Cambiar estilo">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#cambiarTipografia" text="Cambiar tipografía..." />
+                  <MenuItem mnemonicParsing="false" onAction="#cambiarColorTexto" text="Cambiar color de los textos..." />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+
+      <!-- ===== Contenido principal ===== -->
+      <VBox spacing="15.0" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+
+      <!-- ===== Datos de la reserva ===== -->
+      <Label styleClass="titulo" text="Datos de la reserva" />
+      <GridPane hgap="15.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="130.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <Label text="Tipo de habitación:" />
+            <Label text="Número de noches:" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbHabitacion" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" />
+            <Spinner fx:id="spnNoches" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         </children>
+      </GridPane>
+
+      <Separator />
+
+      <!-- ===== Servicios adicionales ===== -->
+      <Label styleClass="titulo" text="Servicios adicionales" />
+      <VBox spacing="10.0">
+         <children>
+            <CheckBox fx:id="chkDesayuno" mnemonicParsing="false" text="Desayuno (15 €/noche)" />
+            <CheckBox fx:id="chkAparcamiento" mnemonicParsing="false" text="Aparcamiento (10 €/noche)" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Descuento:" />
+                  <Slider fx:id="sldDescuento" majorTickUnit="5.0" max="20.0" min="0.0" minorTickCount="4" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="0.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblPorcentaje" minWidth="40.0" styleClass="porcentaje" text="0 %" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <Separator />
+
+      <!-- ===== Resumen económico ===== -->
+      <Label styleClass="titulo" text="Resumen económico" />
+      <GridPane hgap="15.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints hgrow="SOMETIMES" halignment="RIGHT" />
+         </columnConstraints>
+         <children>
+            <Label text="Subtotal:" />
+            <Label fx:id="lblSubtotal" styleClass="importe" text="0,00 €" GridPane.columnIndex="1" />
+            <Label text="Descuento:" GridPane.rowIndex="1" />
+            <Label fx:id="lblDescuento" styleClass="importe" text="0,00 €" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label styleClass="titulo" text="Total:" GridPane.rowIndex="2" />
+            <Label fx:id="lblTotal" styleClass="total" text="0,00 €" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+
+      <Separator />
+
+      <!-- ===== Botones (ya no hay botón Calcular: todo se actualiza solo) ===== -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
+         </children>
+      </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>
